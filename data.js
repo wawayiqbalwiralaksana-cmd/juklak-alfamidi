@@ -1,1 +1,1 @@
-window.__RJAF_DATA__ = {"generatedAt": 1798098301574, "articles": [{"id": "my18v9eeqeoy4", "title": "Juklak Alfamidi 2027", "body": "Halo gais, ini adalah juklak Alfamidi test ya", "format": "html", "created": 1798097571158, "updated": 1798098144117}]};
+window.__RJAF_DATA__ = {"generatedAt": 1798098422116, "articles": [{"id": "my18v9eeqeoy4", "title": "Juklak Alfamidi 2027", "body": "Halo gais, ini adalah juklak Alfamidi test ya", "format": "html", "created": 1798097571158, "updated": 1798098144117}]};
