@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repositori Juklak Alfamidi</title>
+<meta name="description" content="Repositori Juklak Alfamidi — kumpulan panduan dan juklak yang bisa dibaca siapa aja (edisi publik, view only).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231d6b44'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23e8f5ee' font-family='Arial' font-weight='700'%3ER%3C/text%3E%3C/svg%3E">
+<script>
+  (function(){
+    try {
+      var t = localStorage.getItem("rjaf-public-theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch(e){}
+  })();
+</script>
+<style>
+  /* Doctor Doom motif: emerald + chrome steel + obsidian */
+  :root{
+    --font-body:"Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --font-head:"Bahnschrift", "DIN Alternate", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    --bg:#e7ebe7; --panel:#fbfcfb; --panel-2:#eef2ef; --line:#c6cfc8; --line-soft:#dde4de;
+    --text:#0e1510; --muted:#4f5f54; --faint:#78877c;
+    --accent:#1d6b44; --accent-2:#2c9e63; --accent-soft:#d9ecdf; --accent-ink:#ffffff;
+    --btn-ink:#f4fff8; --field-bg:#f4f7f4;
+    --glow:rgba(44,158,99,.10); --grid:rgba(20,40,25,.045);
+    --shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 1px 2px rgba(10,20,12,.06), 0 10px 24px rgba(10,20,12,.07);
+    --radius:14px;
+  }
+  html[data-theme="dark"]{
+    --bg:#0a0e0c; --panel:#151b18; --panel-2:#1c2520; --line:#2c3a32; --line-soft:#202b25;
+    --text:#e8e9e0; --muted:#98a69c; --faint:#6f7e74;
+    --accent:#4cc484; --accent-2:#8ef0b8; --accent-soft:rgba(76,196,132,.14); --accent-ink:#06120b;
+    --btn-ink:#f4fff8; --field-bg:#0e1411;
+    --glow:rgba(76,196,132,.12); --grid:rgba(120,200,150,.035);
+    --shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 1px 2px rgba(0,0,0,.5), 0 14px 30px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  html,body{min-height:100%}
+  body{
+    margin:0; background-color:var(--bg); color:var(--text);
+    background-image:
+      radial-gradient(1100px 520px at 85% -12%, var(--glow), transparent 62%),
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size:auto, 46px 46px, 46px 46px;
+    background-attachment:fixed;
+    font-family:var(--font-body);
+    font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased;
+    transition:background-color .2s ease, color .2s ease;
+  }
+  button,input{font:inherit; color:inherit}
+  button{cursor:pointer}
+  a{color:var(--accent)}
+  ::selection{background:var(--accent); color:var(--btn-ink)}
+  h1,h2,h3,.brand-txt b,.kicker,.btn,.card-title,.count{font-family:var(--font-head)}
+
+  /* topbar */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    background:color-mix(in srgb, var(--panel) 88%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-in{max-width:1020px; margin:0 auto; padding:12px 24px; display:flex; align-items:center; justify-content:space-between; gap:14px}
+  .brand{display:flex; align-items:center; gap:11px; text-decoration:none; color:var(--text); min-width:0}
+  .logo{
+    width:38px; height:38px; border-radius:10px; flex:none;
+    background:linear-gradient(155deg, #f4f7f5 0%, #a9b5af 38%, #5d6a63 62%, #d5dcd8 100%);
+    color:#0c2a17; display:grid; place-items:center; font-family:var(--font-head); font-weight:800; font-size:18px;
+    border:1px solid #6d7a73;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9), inset 0 -2px 3px rgba(0,0,0,.25), 0 6px 14px rgba(0,0,0,.3);
+    text-shadow:0 1px 0 rgba(255,255,255,.5); position:relative;
+  }
+  .logo::after{content:""; position:absolute; left:4px; right:4px; bottom:4px; height:2px; background:linear-gradient(90deg, #1d6b44, #4cc484); border-radius:2px; opacity:.9}
+  .brand-txt b{display:block; font-size:13px; line-height:1.25; letter-spacing:.04em; text-transform:uppercase}
+  .brand-txt span{display:block; font-size:10px; color:var(--faint); margin-top:2px; letter-spacing:.08em; text-transform:uppercase}
+  .top-actions{display:flex; align-items:center; gap:8px; flex:none}
+  .badge-view{
+    font-family:var(--font-head); font-size:10.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--accent); background:var(--accent-soft); border:1px solid var(--line);
+    border-radius:999px; padding:5px 10px; white-space:nowrap;
+  }
+  .icon-btn{
+    width:36px; height:36px; display:grid; place-items:center;
+    background:var(--panel-2); border:1px solid var(--line); color:var(--muted); border-radius:9px;
+    transition:color .15s, border-color .15s;
+  }
+  .icon-btn:hover{color:var(--accent); border-color:var(--accent)}
+  .icon-btn svg{width:17px; height:17px}
+
+  main{max-width:1020px; margin:0 auto; padding:38px 24px 60px; min-height:calc(100vh - 160px)}
+
+  /* hero */
+  .hero{margin-bottom:26px}
+  .kicker{font-size:11px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); margin-bottom:10px}
+  .hero h1{margin:0; font-size:36px; line-height:1.08; letter-spacing:.01em; text-transform:uppercase; font-weight:800}
+  .hero-sub{margin:12px 0 0; color:var(--muted); font-size:14px; max-width:620px}
+  .hero-meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+  .chip{
+    display:inline-flex; align-items:center; gap:7px;
+    font-size:11.5px; font-weight:600; letter-spacing:.04em;
+    color:var(--muted); background:var(--panel); border:1px solid var(--line);
+    border-radius:999px; padding:6px 11px;
+  }
+  .chip svg{width:13px; height:13px; color:var(--accent)}
+  .chip b{color:var(--text); font-weight:700}
+
+  /* toolbar */
+  .toolbar{display:flex; align-items:center; gap:12px; margin:0 0 18px; flex-wrap:wrap}
+  .search-wrap{position:relative; flex:1; min-width:220px}
+  .search-wrap svg{position:absolute; left:12px; top:50%; transform:translateY(-50%); width:16px; height:16px; color:var(--faint); pointer-events:none}
+  .search-wrap input{
+    width:100%; padding:11px 12px 11px 36px;
+    background:var(--panel); border:1px solid var(--line); border-radius:10px;
+    font-size:13.5px; outline:none; transition:border-color .15s, box-shadow .15s;
+  }
+  .search-wrap input::placeholder{color:var(--faint)}
+  .search-wrap input:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+  .count{font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); white-space:nowrap}
+
+  /* list */
+  .list{display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:14px}
+  .card{
+    display:flex; flex-direction:column; gap:10px; min-height:176px;
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px 20px 16px; text-decoration:none; color:var(--text);
+    box-shadow:var(--shadow);
+    transition:border-color .15s, transform .15s, box-shadow .15s;
+  }
+  .card:hover{border-color:var(--accent); transform:translateY(-2px)}
+  .card-top{display:flex; align-items:center; justify-content:space-between; gap:10px}
+  .card-num{font-family:var(--font-head); font-size:12px; font-weight:800; letter-spacing:.08em; color:var(--accent)}
+  .card-date{font-size:11px; color:var(--faint); letter-spacing:.03em; white-space:nowrap}
+  .card-title{margin:0; font-size:18px; line-height:1.28; letter-spacing:.01em; font-weight:700; overflow-wrap:anywhere}
+  .card-exc{margin:0; color:var(--muted); font-size:13px; line-height:1.55; flex:1;
+    display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere}
+  .card-foot{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:2px}
+  .read-more{display:inline-flex; align-items:center; gap:6px; font-family:var(--font-head); font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)}
+  .read-more svg{width:14px; height:14px; transition:transform .15s}
+  .card:hover .read-more svg{transform:translateX(3px)}
+  .card-tag{font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); border:1px solid var(--line); border-radius:5px; padding:2px 6px}
+
+  /* empty */
+  .empty{
+    grid-column:1/-1; text-align:center; padding:56px 22px 60px;
+    background:var(--panel); border:1px dashed var(--line); border-radius:var(--radius);
+  }
+  .empty svg{width:38px; height:38px; color:var(--faint); margin-bottom:12px}
+  .empty h3{margin:0 0 6px; font-size:15px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+  .empty p{margin:0 auto; max-width:420px; font-size:13px; color:var(--faint); line-height:1.6}
+
+  /* reader */
+  .back{
+    display:inline-flex; align-items:center; gap:7px; text-decoration:none; color:var(--muted);
+    font-family:var(--font-head); font-size:12px; font-weight:700; letter-spacing:.07em; text-transform:uppercase;
+    margin-bottom:16px; padding:7px 11px; border:1px solid var(--line); border-radius:9px; background:var(--panel);
+    transition:color .15s, border-color .15s;
+  }
+  .back:hover{color:var(--accent); border-color:var(--accent)}
+  .reader{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); overflow:hidden;
+  }
+  .reader-head{padding:28px 34px 22px; border-bottom:1px solid var(--line); background:linear-gradient(180deg, var(--panel), var(--panel-2))}
+  .reader-head h1{margin:0; font-size:30px; line-height:1.18; letter-spacing:.01em; font-weight:800; overflow-wrap:anywhere}
+  .reader-meta{display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin-top:14px; color:var(--faint); font-size:12px}
+  .reader-meta span{display:inline-flex; align-items:center; gap:6px}
+  .reader-meta svg{width:13px; height:13px}
+  .article-body{padding:28px 34px 34px; font-size:15px; line-height:1.72; overflow-wrap:anywhere}
+  .article-body h2{font-family:var(--font-head); font-size:23px; line-height:1.3; letter-spacing:.01em; margin:26px 0 10px; color:var(--text)}
+  .article-body h3{font-family:var(--font-head); font-size:18px; line-height:1.35; letter-spacing:.01em; margin:22px 0 8px; color:var(--text)}
+  .article-body h2:first-child,.article-body h3:first-child,.article-body p:first-child{margin-top:0}
+  .article-body p{margin:11px 0}
+  .article-body ul,.article-body ol{margin:11px 0; padding-left:24px}
+  .article-body li{margin:5px 0}
+  .article-body a{color:var(--accent); text-decoration:underline; text-underline-offset:2px; overflow-wrap:anywhere}
+  .article-body img{max-width:100%; height:auto; display:block; margin:16px 0; border-radius:10px; border:1px solid var(--line)}
+  .article-body blockquote{margin:14px 0; padding:12px 16px; border-left:3px solid var(--accent); background:var(--panel-2); color:var(--muted); border-radius:0 8px 8px 0}
+  .article-body blockquote p{margin:4px 0}
+  .article-body pre{margin:14px 0; padding:13px 16px; background:var(--panel-2); border:1px solid var(--line); border-radius:8px; overflow-x:auto;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13px; line-height:1.55; white-space:pre-wrap}
+  .article-body strike,.article-body s{text-decoration:line-through; color:var(--muted)}
+  .article-body hr{border:none; border-top:1px solid var(--line); margin:20px 0}
+  .reader-actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; justify-content:space-between}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:10px 16px; border-radius:9px; border:1px solid transparent;
+    background:var(--accent); color:var(--btn-ink); font-family:var(--font-head);
+    font-size:12.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+    transition:filter .15s, border-color .15s, color .15s;
+  }
+  .btn:hover{filter:brightness(1.08)}
+  .btn.secondary{background:var(--panel); color:var(--muted); border-color:var(--line)}
+  .btn.secondary:hover{color:var(--accent); border-color:var(--accent); filter:none}
+  .btn svg{width:15px; height:15px}
+
+  /* footer */
+  .foot{border-top:1px solid var(--line); padding:20px 24px; text-align:center; color:var(--faint); font-size:11.5px; letter-spacing:.03em}
+  .foot b{color:var(--muted); font-weight:600}
+
+  /* toast */
+  .toast{
+    position:fixed; left:50%; bottom:26px; transform:translate(-50%, 16px);
+    background:var(--text); color:var(--bg); font-size:13px; font-weight:600;
+    padding:10px 16px; border-radius:9px; opacity:0; pointer-events:none;
+    transition:opacity .2s, transform .2s; z-index:80; max-width:calc(100vw - 32px);
+  }
+  .toast.show{opacity:1; transform:translate(-50%, 0)}
+
+  @media (max-width: 720px){
+    .topbar-in{padding:11px 16px}
+    .brand-txt b{font-size:11.5px}
+    .brand-txt span{font-size:9px}
+    .badge-view{display:none}
+    main{padding:26px 16px 44px}
+    .hero h1{font-size:27px}
+    .hero-sub{font-size:13.5px}
+    .list{grid-template-columns:1fr}
+    .reader-head{padding:20px 18px 16px}
+    .reader-head h1{font-size:23px}
+    .article-body{padding:20px 18px 26px; font-size:14.5px}
+    .article-body h2{font-size:20px}
+    .article-body h3{font-size:16.5px}
+    .reader-actions{flex-direction:column-reverse}
+    .reader-actions .btn{width:100%}
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#/" aria-label="Repositori Juklak Alfamidi — beranda">
+      <span class="logo">R</span>
+      <span class="brand-txt"><b>Repositori Juklak Alfamidi</b><span>Juklak &amp; panduan</span></span>
+    </a>
+    <div class="top-actions">
+      <span class="badge-view">View only</span>
+      <button class="icon-btn" id="themeBtn" type="button" title="Ganti tema" aria-label="Ganti tema"></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="homeView">
+    <div class="hero">
+      <div class="kicker">Juklak &amp; panduan · Alfamidi</div>
+      <h1>Repositori Juklak Alfamidi</h1>
+      <p class="hero-sub" id="heroSub">Kumpulan panduan, juklak, dan rangkuman seputar Alfamidi. Halaman ini hanya bisa dibaca, tanpa form edit.</p>
+      <div class="hero-meta" id="heroMeta"></div>
+    </div>
+    <div class="toolbar">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Cari artikel..." autocomplete="off" aria-label="Cari artikel">
+      </div>
+      <span class="count" id="count">0 artikel</span>
+    </div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <section id="articleView" hidden>
+    <a class="back" href="#/" id="backLink">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      Semua artikel
+    </a>
+    <article class="reader">
+      <div class="reader-head">
+        <div class="kicker" id="artKicker">Juklak &amp; panduan</div>
+        <h1 id="artTitle"></h1>
+        <div class="reader-meta" id="artMeta"></div>
+      </div>
+      <div class="article-body" id="artBody"></div>
+    </article>
+    <div class="reader-actions">
+      <button class="btn secondary" id="copyLink" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1 1"/><path d="M14 11a5 5 0 0 0-7.1 0l-2 2a5 5 0 0 0 7.1 7.1l1-1"/></svg>
+        Salin link artikel
+      </button>
+      <a class="btn secondary" href="#/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        Kembali
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="footInfo">Repositori Juklak Alfamidi · edisi baca saja</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var DATA = { articles: [], generatedAt: 0 };
+  var articles = [];
+
+  function esc(s){
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  /* ---------- sanitasi HTML (allowlist, sama seperti app penulis) ---------- */
+  var ALLOWED_TAGS = { P:1, BR:1, DIV:1, H2:1, H3:1, STRONG:1, B:1, EM:1, I:1, U:1, S:1, STRIKE:1, UL:1, OL:1, LI:1, A:1, IMG:1, BLOCKQUOTE:1, PRE:1, CODE:1, HR:1 };
+  function sanitizeHtml(html){
+    var holder = document.createElement("div");
+    holder.innerHTML = html;
+    (function walk(node){
+      var kids = Array.prototype.slice.call(node.childNodes);
+      kids.forEach(function(ch){
+        if (ch.nodeType === 3) return;
+        if (ch.nodeType !== 1){ node.removeChild(ch); return; }
+        var tag = ch.tagName;
+        if (tag === "SCRIPT" || tag === "STYLE" || tag === "IFRAME" || tag === "OBJECT" || tag === "EMBED"){
+          node.removeChild(ch); return;
+        }
+        walk(ch);
+        if (!ALLOWED_TAGS[tag]){
+          while (ch.firstChild) node.insertBefore(ch.firstChild, ch);
+          node.removeChild(ch); return;
+        }
+        var href = tag === "A" ? ch.getAttribute("href") : null;
+        var src = tag === "IMG" ? ch.getAttribute("src") : null;
+        var alt = tag === "IMG" ? ch.getAttribute("alt") : null;
+        var styleAttr = ch.getAttribute("style");
+        Array.prototype.slice.call(ch.attributes).forEach(function(a){ ch.removeAttribute(a.name); });
+        if (styleAttr && tag !== "IMG" && tag !== "A"){
+          var tm = /text-align\s*:\s*(left|center|right|justify)/i.exec(styleAttr);
+          if (tm) ch.setAttribute("style", "text-align:" + tm[1].toLowerCase());
+        }
+        if (tag === "A"){
+          if (href && /^(https?:|mailto:)/i.test(href.trim())){
+            ch.setAttribute("href", href.trim());
+            ch.setAttribute("target", "_blank");
+            ch.setAttribute("rel", "noopener noreferrer");
+          } else {
+            while (ch.firstChild) node.insertBefore(ch.firstChild, ch);
+            node.removeChild(ch); return;
+          }
+        }
+        if (tag === "IMG"){
+          if (src && /^(https?:|data:image\/(png|jpe?g|webp|gif);base64,)/i.test(src.trim())){
+            ch.setAttribute("src", src.trim());
+            ch.setAttribute("alt", alt || "");
+          } else { node.removeChild(ch); return; }
+        }
+        if (tag === "P" && ch.querySelector("ul,ol")){
+          while (ch.firstChild) node.insertBefore(ch.firstChild, ch);
+          node.removeChild(ch); return;
+        }
+      });
+    })(holder);
+    return holder.innerHTML;
+  }
+  function htmlToText(html){
+    var d = document.createElement("div");
+    d.innerHTML = String(html || "").replace(/<br\s*\/?>/gi, " ").replace(/<\/(p|h2|h3|li|div|ul|ol)>/gi, "</$1> ");
+    return (d.textContent || "").replace(/\s+/g, " ").trim();
+  }
+  function plainToHtml(text){
+    return esc(text).replace(/\n/g, "<br>");
+  }
+
+  /* ---------- tanggal (GMT+7 / Asia/Jakarta) ---------- */
+  function fmtDate(ts, withTime){
+    try {
+      var d = new Date(Number(ts) || Date.now());
+      var opts = { day:"numeric", month:"long", year:"numeric", timeZone:"Asia/Jakarta" };
+      if (withTime) opts.hour = "2-digit", opts.minute = "2-digit";
+      return new Intl.DateTimeFormat("id-ID", opts).format(d) + (withTime ? " WIB" : "");
+    } catch(e){ return ""; }
+  }
+  function fmtShort(ts){
+    try {
+      var d = new Date(Number(ts) || Date.now());
+      return new Intl.DateTimeFormat("id-ID", { day:"numeric", month:"short", year:"numeric", timeZone:"Asia/Jakarta" }).format(d);
+    } catch(e){ return ""; }
+  }
+  function jktNow(){
+    var d = new Date();
+    return new Date(d.getTime() + 7 * 3600000 + d.getTimezoneOffset() * 60000);
+  }
+  function greetWord(){
+    var h = jktNow().getHours();
+    return h < 11 ? "Selamat pagi" : h < 15 ? "Selamat siang" : h < 19 ? "Selamat sore" : "Selamat malam";
+  }
+
+  /* ---------- helpers ---------- */
+  function $(id){ return document.getElementById(id); }
+  var toastTimer = null;
+  function toast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+  }
+
+  function icon(name){
+    var paths = {
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+      moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'
+    };
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + paths[name] + '</svg>';
+  }
+
+  function applyTheme(theme){
+    document.documentElement.setAttribute("data-theme", theme);
+    try { localStorage.setItem("rjaf-public-theme", theme); } catch(e){}
+    $("themeBtn").innerHTML = icon(theme === "dark" ? "sun" : "moon");
+    $("themeBtn").title = theme === "dark" ? "Mode terang" : "Mode gelap";
+  }
+  $("themeBtn").addEventListener("click", function(){
+    var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    applyTheme(cur === "dark" ? "light" : "dark");
+  });
+
+  /* ---------- boot ---------- */
+  function boot(data){
+    if (!data || !Array.isArray(data.articles)) data = { articles: [], generatedAt: 0 };
+    DATA = data;
+    articles = data.articles.filter(function(n){
+      return n && typeof n === "object" && typeof n.title === "string";
+    }).map(function(n){
+      var format = n.format === "html" ? "html" : "plain";
+      var body = String(n.body || "");
+      return {
+        id: String(n.id || n.title),
+        title: String(n.title || "Tanpa judul"),
+        body: body,
+        format: format,
+        text: format === "html" ? htmlToText(body) : body.replace(/\s+/g, " ").trim(),
+        created: Number(n.created) || 0,
+        updated: Number(n.updated) || Number(n.created) || 0
+      };
+    }).sort(function(a,b){ return (b.updated || b.created) - (a.updated || a.created); });
+
+    var el = $("heroMeta");
+    var generated = Number(data.generatedAt) || 0;
+    var chips = '<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v15H4zM8 9h8M8 13h8M8 17h5"/></svg><b>' + articles.length + '</b> artikel</span>';
+    chips += '<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>' + greetWord() + ' · ' + esc(fmtDate(Date.now(), false)) + '</span>';
+    if (generated) chips += '<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11A8 8 0 1 0 6.3 5.7M20 4v7h-7"/></svg>Diperbarui <b>' + esc(fmtDate(generated, true)) + '</b></span>';
+    el.innerHTML = chips;
+
+    $("footInfo").innerHTML = "Repositori Juklak Alfamidi · edisi baca saja" + (generated ? " · data per " + esc(fmtDate(generated, true)) : "");
+    applyTheme(document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark");
+    renderList($("search").value);
+    route();
+  }
+
+  /* ---------- list ---------- */
+  function renderList(query){
+    var q = String(query || "").trim().toLowerCase();
+    var list = articles.filter(function(a){
+      if (!q) return true;
+      return a.title.toLowerCase().indexOf(q) !== -1 || a.text.toLowerCase().indexOf(q) !== -1;
+    });
+    $("count").textContent = (q ? list.length + " dari " + articles.length : articles.length) + " artikel";
+
+    if (!list.length){
+      $("list").innerHTML = '<div class="empty">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v16.5H5.5A1.5 1.5 0 0 1 4 19V5.5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>' +
+        '<h3>' + (q ? 'Artikel ga ketemu' : 'Belum ada artikel') + '</h3>' +
+        '<p>' + (q ? 'Coba kata kunci lain atau kosongin kolom pencarian.' : 'Artikel yang dipublikasikan dari app bakal muncul di halaman ini.') + '</p>' +
+        '</div>';
+      return;
+    }
+    $("list").innerHTML = list.map(function(a, idx){
+      var preview = a.text || "Tidak ada isi";
+      if (preview.length > 180) preview = preview.slice(0, 180) + "...";
+      return '<a class="card" href="#/a/' + encodeURIComponent(a.id) + '">' +
+        '<div class="card-top"><span class="card-num">' + (idx + 1 < 10 ? "0" : "") + (idx + 1) + '</span><span class="card-date">' + esc(fmtShort(a.updated || a.created)) + '</span></div>' +
+        '<h2 class="card-title">' + esc(a.title) + '</h2>' +
+        '<p class="card-exc">' + esc(preview) + '</p>' +
+        '<div class="card-foot"><span class="read-more">Baca artikel <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>' +
+        '<span class="card-tag">View only</span></div>' +
+        '</a>';
+    }).join("");
+  }
+
+  /* ---------- reader ---------- */
+  var currentArticle = null;
+  function openArticle(a){
+    currentArticle = a;
+    $("homeView").hidden = true;
+    $("homeView").style.display = "none";
+    $("articleView").hidden = false;
+    $("articleView").style.display = "";
+    $("artKicker").textContent = "Juklak & panduan";
+    $("artTitle").textContent = a.title;
+    var meta = '<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Diterbitkan ' + esc(fmtDate(a.created || a.updated, false)) + '</span>';
+    if (a.updated && a.created && Math.abs(a.updated - a.created) > 60000){
+      meta += '<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11A8 8 0 1 0 6.3 5.7M20 4v7h-7"/></svg>Diperbarui ' + esc(fmtDate(a.updated, false)) + '</span>';
+    }
+    $("artMeta").innerHTML = meta;
+    $("artBody").innerHTML = a.format === "html"
+      ? sanitizeHtml(a.body)
+      : '<p>' + plainToHtml(a.body) + '</p>';
+    document.title = a.title + " — Repositori Juklak Alfamidi";
+  }
+  function showHome(){
+    currentArticle = null;
+    $("articleView").hidden = true;
+    $("articleView").style.display = "none";
+    $("homeView").hidden = false;
+    $("homeView").style.display = "";
+    document.title = "Repositori Juklak Alfamidi";
+  }
+  function route(){
+    var hash = location.hash || "";
+    var m = /^#\/a\/(.+)$/.exec(hash);
+    if (m){
+      var id = "";
+      try { id = decodeURIComponent(m[1]); } catch(e){ id = m[1]; }
+      var a = articles.filter(function(x){ return x.id === id; })[0];
+      if (a){ openArticle(a); window.scrollTo(0, 0); return; }
+      toast("Artikel ga ditemukan");
+      location.hash = "#/";
+      return;
+    }
+    showHome();
+    renderList($("search").value);
+  }
+  window.addEventListener("hashchange", route);
+
+  $("search").addEventListener("input", function(){
+    if (currentArticle){
+      if (location.hash !== "#/" && location.hash !== "") location.hash = "#/";
+    }
+    renderList($("search").value);
+  });
+
+  $("copyLink").addEventListener("click", function(){
+    var url = location.href;
+    function done(){ toast("Link artikel disalin"); }
+    function fail(){ toast("Ga bisa nyalin otomatis, copy URL di address bar aja"); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done, function(){
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          var ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          ok ? done() : fail();
+        } catch(e){ fail(); }
+      });
+    } else {
+      try {
+        var ta2 = document.createElement("textarea");
+        ta2.value = url; ta2.style.position = "fixed"; ta2.style.opacity = "0";
+        document.body.appendChild(ta2); ta2.select();
+        var ok2 = document.execCommand("copy");
+        document.body.removeChild(ta2);
+        ok2 ? done() : fail();
+      } catch(e){ fail(); }
+    }
+  });
+
+  /* ---------- data loader (cache-busted) ---------- */
+  var s = document.createElement("script");
+  s.src = "data.js?t=" + Date.now();
+  s.onload = function(){ boot(window.__RJAF_DATA__); };
+  s.onerror = function(){ boot(null); };
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>
